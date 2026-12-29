@@ -18,9 +18,10 @@
   /* Solo dos grosores: 400 para leer, este para títulos y lo que se toca */
   --fuerte: 500;
   --radio: 8px;
-  --lado: clamp(1.25rem, 5vw, 6rem);
-  --aire: clamp(4rem, 8.5vw, 8rem);
-  --hueco: clamp(2rem, 6vw, 6.5rem);
+  --ancho: 1240px; /* ancho máximo del contenido: lo que sobra es aire a los costados */
+  --lado: max(1.25rem, 5.5vw, (100vw - var(--ancho)) / 2);
+  --aire: clamp(4rem, 7vw, 7rem);
+  --hueco: clamp(2rem, 5vw, 5rem);
 }
 *, ::before, ::after { box-sizing: border-box; margin: 0 }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100% }
@@ -62,10 +63,10 @@ p { max-width: 52ch; text-wrap: pretty }
 #menu nav a { font-size: var(--t3); font-weight: var(--fuerte); text-decoration: none; padding: .8rem 0 }
 
 /* Portada */
-.portada { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 34rem; min-height: min(max(34rem, 45vw), 100svh - 4.75rem); color: #fff; background: #1b222c }
+.portada { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 34rem; min-height: min(clamp(34rem, 45vw, 44rem), 100svh - 4.75rem); color: #fff; background: #1b222c }
 .portada img { position: absolute; inset: 0; height: 100%; object-position: 50% 60% }
 .portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(8deg, rgb(12 18 28 / .9) 14%, rgb(12 18 28 / .68) 38%, transparent 64%) }
-.portada > div { position: relative; z-index: 1; padding: 3rem var(--lado) clamp(1.5rem, 3vw, 2.6rem); max-width: 62rem; align-self: end }
+.portada > div { position: relative; z-index: 1; padding: 3rem var(--lado) clamp(1.5rem, 3vw, 2.6rem); max-width: calc(50rem + 2 * var(--lado)); align-self: end }
 .portada p { font-size: var(--t4); line-height: 1.5; margin: 1rem 0 0; max-width: 42ch }
 .portada .boton:focus-visible { outline-color: #fff }
 
@@ -246,6 +247,16 @@ fieldset input { width: 1.25rem; height: 1.25rem; accent-color: var(--azul) }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; margin-top: clamp(3rem, 5vw, 4.5rem); padding: 1.6rem 0; border-top: 1px solid #33435c; font-size: var(--t7) }
 .rapidos { display: none }
 
+/* En escritorio, la foto del equipo y los carruseles respetan el mismo ancho que el resto */
+@media (min-width: 901px) {
+  .nosotros { padding-top: var(--aire) }
+  .grupo { margin: 0 var(--lado); border-radius: var(--radio); overflow: hidden }
+  .grupo img { height: auto; aspect-ratio: 16/9 }
+  .grupo h2 { top: 2.5rem; left: 2.5rem }
+  .valores { margin-top: -4rem; padding: 0 calc(var(--lado) + 2rem) clamp(3rem, 5vw, 4.5rem) }
+  .tira { margin: 0 var(--lado); padding: 0 0 1.5rem; scroll-padding: 0 }
+  .tira img { height: clamp(15rem, 28vw, 24rem) }
+}
 @media (max-width: 1000px) {
   .barra nav { display: none }
   .abrir { display: block }
