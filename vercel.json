@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/valores", "destination": "/#valores", "permanent": true },
+    { "source": "/nosotros", "destination": "/#nosotros", "permanent": true },
+    { "source": "/importante-2-3", "destination": "/#importante", "permanent": true },
+    { "source": "/contacto", "destination": "/#contacto", "permanent": true },
+    { "source": "/contenedores-en-mendoza", "destination": "/", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/catalogo", "destination": "/", "permanent": true }
+  ]
+}
